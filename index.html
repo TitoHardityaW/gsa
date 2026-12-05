@@ -5,25 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Perumahan Griya Sidomulyo Asri (GSA)</title>
   <meta name="description" content="Website resmi Perumahan Griya Sidomulyo Asri: informasi, berita, struktur pengurus, notulen rapat dan ringkasan keuangan warga.">
+  <meta name="theme-color" content="#0f4d32">
   <link rel="icon" href="assets/img/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="css/landing.css">
+  <script>
+    document.documentElement.classList.add("js");
+    // Cadangan: jika script utama gagal dimuat, tetap tampilkan semua konten.
+    setTimeout(function () {
+      if (!window.gsaReady) document.documentElement.classList.remove("js");
+    }, 4000);
+  </script>
 </head>
-<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80">
+<body>
 
-  <!-- NAVBAR -->
+  <!-- ============================ NAVBAR ============================ -->
   <nav id="mainNav" class="navbar navbar-expand-lg navbar-dark fixed-top">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2" href="#beranda">
-        <img id="navLogo" src="assets/img/logo.svg" alt="Logo" width="36" height="36">
-        <span class="fw-bold" data-bind="singkatan">GSA</span>
+        <img id="navLogo" src="assets/img/logo.svg" alt="Logo" width="40" height="40">
+        <span class="lh-1">
+          <span class="brand-title" data-bind="singkatan">GSA</span>
+          <span class="brand-sub d-none d-sm-block">Griya Sidomulyo Asri</span>
+        </span>
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Menu">
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Menu">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav ms-auto align-items-lg-center">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
           <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
           <li class="nav-item"><a class="nav-link" href="#pengurus">Pengurus</a></li>
           <li class="nav-item"><a class="nav-link" href="#keuangan">Keuangan</a></li>
@@ -31,162 +45,262 @@
           <li class="nav-item"><a class="nav-link" href="#rapat">Rapat</a></li>
           <li class="nav-item"><a class="nav-link" href="#galeri">Galeri</a></li>
           <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
-          <li class="nav-item ms-lg-2"><a class="btn btn-light btn-sm px-3" href="login.html"><i class="bi bi-box-arrow-in-right"></i> Masuk</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <a class="btn btn-gold rounded-pill px-4" href="login.html"><i class="bi bi-person-lock me-1"></i> Masuk</a>
+          </li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- HERO -->
+  <!-- ============================ HERO ============================ -->
   <header id="beranda" class="hero">
+    <div class="hero-bg"></div>
     <div class="hero-overlay"></div>
-    <div class="container position-relative text-white text-center">
-      <p class="text-uppercase small fw-semibold letter-wide mb-2">Selamat datang di</p>
-      <h1 class="display-4 fw-bold" data-bind="nama">Perumahan Griya Sidomulyo Asri</h1>
-      <p class="lead mx-auto hero-lead" data-bind="tagline">Hunian nyaman, asri, dan guyub rukun.</p>
-      <a href="#tentang" class="btn btn-light btn-lg mt-3 px-4">Kenali Kami</a>
+    <div class="container position-relative">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7 text-white">
+          <span class="hero-badge reveal"><i class="bi bi-house-heart-fill"></i> Selamat datang di website warga</span>
+          <h1 class="hero-title reveal" data-bind="nama">Perumahan Griya Sidomulyo Asri</h1>
+          <p class="hero-lead reveal" data-bind="tagline">Hunian nyaman, asri, dan guyub rukun.</p>
+          <div class="d-flex flex-wrap gap-3 mt-4 reveal">
+            <a href="#tentang" class="btn btn-gold btn-lg rounded-pill px-4">Kenali Kami <i class="bi bi-arrow-down-short"></i></a>
+            <a href="#berita" class="btn btn-outline-light btn-lg rounded-pill px-4">Berita Terbaru</a>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block">
+          <div class="hero-card reveal">
+            <div class="hero-card-head">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="ms-2 small">Sekilas GSA</span>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-icon"><i class="bi bi-wallet2"></i></div>
+              <div>
+                <div class="hero-stat-label">Total saldo warga</div>
+                <div class="hero-stat-value" data-stat="saldo">–</div>
+              </div>
+            </div>
+            <div class="row g-2 mt-1">
+              <div class="col-4"><div class="hero-mini"><div class="v" data-stat="pengurus">–</div><div class="l">Pengurus</div></div></div>
+              <div class="col-4"><div class="hero-mini"><div class="v" data-stat="berita">–</div><div class="l">Berita</div></div></div>
+              <div class="col-4"><div class="hero-mini"><div class="v" data-stat="rapat">–</div><div class="l">Notulen</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
+    <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,64 C240,120 480,120 720,80 C960,40 1200,16 1440,48 L1440,120 L0,120 Z"></path>
+    </svg>
   </header>
 
-  <!-- TENTANG -->
-  <section id="tentang" class="py-5">
+  <!-- ============================ TENTANG ============================ -->
+  <section id="tentang" class="section">
     <div class="container">
       <div class="row g-5 align-items-center">
-        <div class="col-lg-6">
-          <h2 class="section-title">Tentang Perumahan</h2>
-          <p class="text-secondary" data-bind-html="deskripsi">Memuat…</p>
-          <p class="mb-1"><i class="bi bi-geo-alt text-success me-2"></i><span data-bind="alamat">-</span></p>
-        </div>
-        <div class="col-lg-6">
-          <div class="row g-3">
-            <div class="col-md-6">
-              <div class="card h-100 border-0 shadow-sm">
-                <div class="card-body">
-                  <h5 class="card-title"><i class="bi bi-eye text-success me-2"></i>Visi</h5>
-                  <p class="card-text text-secondary" data-bind-html="visi">-</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="card h-100 border-0 shadow-sm">
-                <div class="card-body">
-                  <h5 class="card-title"><i class="bi bi-flag text-success me-2"></i>Misi</h5>
-                  <p class="card-text text-secondary" data-bind-html="misi">-</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-12">
-              <div class="card border-0 shadow-sm">
-                <div class="card-body">
-                  <h5 class="card-title"><i class="bi bi-buildings text-success me-2"></i>Fasilitas</h5>
-                  <div id="fasilitasList" class="d-flex flex-wrap gap-2"></div>
-                </div>
-              </div>
+        <div class="col-lg-5 reveal">
+          <div class="about-media">
+            <img id="aboutImg" src="assets/img/placeholder.svg" alt="Perumahan Griya Sidomulyo Asri">
+            <div class="about-chip">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span data-bind="alamat">-</span>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PENGURUS -->
-  <section id="pengurus" class="py-5 bg-light">
-    <div class="container">
-      <h2 class="section-title text-center">Struktur Pengurus</h2>
-      <p class="text-center text-secondary mb-5">Pengurus yang melayani warga Griya Sidomulyo Asri</p>
-      <div id="pengurusList" class="row g-4 justify-content-center">
-        <div class="text-center text-secondary">Memuat…</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- KEUANGAN -->
-  <section id="keuangan" class="py-5">
-    <div class="container">
-      <h2 class="section-title text-center">Ringkasan Keuangan</h2>
-      <p class="text-center text-secondary mb-5">Transparansi kas, jimpitan/iuran, dan arisan warga</p>
-      <div id="saldoCards" class="row g-4 mb-4"></div>
-      <div class="card border-0 shadow-sm">
-        <div class="card-body">
-          <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-            <h5 class="mb-0">Arus Kas 12 Bulan Terakhir</h5>
-            <div class="btn-group btn-group-sm" role="group" id="chartTabs"></div>
-          </div>
-          <div class="chart-box"><canvas id="chartKeuangan"></canvas></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BERITA -->
-  <section id="berita" class="py-5 bg-light">
-    <div class="container">
-      <h2 class="section-title text-center">Berita &amp; Pengumuman</h2>
-      <p class="text-center text-secondary mb-5">Kabar terbaru dari lingkungan kita</p>
-      <div id="beritaList" class="row g-4"><div class="text-center text-secondary">Memuat…</div></div>
-      <div class="text-center mt-4">
-        <button id="beritaMore" class="btn btn-outline-success d-none">Tampilkan lebih banyak</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- RAPAT -->
-  <section id="rapat" class="py-5">
-    <div class="container">
-      <h2 class="section-title text-center">Hasil Rapat Bulanan</h2>
-      <p class="text-center text-secondary mb-5">Notulen rapat pengurus dan warga</p>
-      <div class="row justify-content-center">
-        <div class="col-lg-9">
-          <div id="rapatList" class="accordion"><div class="text-center text-secondary">Memuat…</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- GALERI -->
-  <section id="galeri" class="py-5 bg-light">
-    <div class="container">
-      <h2 class="section-title text-center">Galeri</h2>
-      <p class="text-center text-secondary mb-5">Suasana dan kegiatan warga</p>
-      <div id="galeriList" class="row g-3"></div>
-    </div>
-  </section>
-
-  <!-- KONTAK -->
-  <section id="kontak" class="py-5">
-    <div class="container">
-      <h2 class="section-title text-center mb-5">Kontak</h2>
-      <div class="row g-4">
-        <div class="col-lg-5">
-          <ul class="list-unstyled fs-6">
-            <li class="mb-3"><i class="bi bi-geo-alt-fill text-success me-2"></i><span data-bind="alamat">-</span></li>
-            <li class="mb-3"><i class="bi bi-telephone-fill text-success me-2"></i><span data-bind="telepon">-</span></li>
-            <li class="mb-3"><i class="bi bi-envelope-fill text-success me-2"></i><span data-bind="email">-</span></li>
-          </ul>
         </div>
         <div class="col-lg-7">
-          <div id="mapsBox" class="ratio ratio-16x9 rounded overflow-hidden shadow-sm d-none"></div>
+          <span class="eyebrow reveal">Tentang Kami</span>
+          <h2 class="section-title reveal">Lingkungan yang <span class="text-gradient">asri</span> &amp; <span class="text-gradient">guyub</span></h2>
+          <p class="text-body-secondary fs-6 reveal" data-bind-html="deskripsi">Memuat…</p>
+          <div class="row g-3 mt-2">
+            <div class="col-md-6 reveal">
+              <div class="vm-card h-100">
+                <div class="vm-icon"><i class="bi bi-eye"></i></div>
+                <h5>Visi</h5>
+                <div class="text-body-secondary" data-bind-html="visi">-</div>
+              </div>
+            </div>
+            <div class="col-md-6 reveal">
+              <div class="vm-card h-100">
+                <div class="vm-icon gold"><i class="bi bi-flag"></i></div>
+                <h5>Misi</h5>
+                <div id="misiList" class="text-body-secondary">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="fasilitasWrap" class="mt-5 pt-lg-4">
+        <div class="text-center mb-4 reveal">
+          <span class="eyebrow">Fasilitas</span>
+          <h3 class="section-title fs-2">Fasilitas Perumahan</h3>
+        </div>
+        <div id="fasilitasList" class="row g-3 justify-content-center"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PENGURUS ============================ -->
+  <section id="pengurus" class="section section-cream">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="eyebrow">Struktur Organisasi</span>
+        <h2 class="section-title">Pengurus Perumahan</h2>
+        <p class="text-body-secondary mx-auto" style="max-width:560px">Orang-orang yang dengan sepenuh hati melayani dan menjaga kenyamanan warga Griya Sidomulyo Asri.</p>
+      </div>
+      <div id="pengurusList" class="row g-4 justify-content-center">
+        <div class="col-12 text-center text-body-secondary"><div class="spinner-border spinner-border-sm text-success"></div> Memuat…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ KEUANGAN ============================ -->
+  <section id="keuangan" class="section section-dark">
+    <div class="pattern"></div>
+    <div class="container position-relative">
+      <div class="text-center mb-5 reveal">
+        <span class="eyebrow light">Transparansi</span>
+        <h2 class="section-title text-white">Ringkasan Keuangan Warga</h2>
+        <p class="text-white-50 mx-auto" style="max-width:560px">Saldo kas, jimpitan/iuran, dan arisan yang diperbarui langsung oleh pengurus.</p>
+      </div>
+      <div id="saldoCards" class="row g-4 mb-4"></div>
+      <div class="chart-card reveal">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-3">
+          <div>
+            <h5 class="mb-0 fw-bold">Arus Uang 12 Bulan Terakhir</h5>
+            <small class="text-body-secondary">Pemasukan dan pengeluaran per bulan</small>
+          </div>
+          <div class="pill-tabs" role="tablist" id="chartTabs"></div>
+        </div>
+        <div class="chart-box"><canvas id="chartKeuangan"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ BERITA ============================ -->
+  <section id="berita" class="section">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
+        <div class="reveal">
+          <span class="eyebrow">Kabar Warga</span>
+          <h2 class="section-title mb-0">Berita &amp; Pengumuman</h2>
+        </div>
+      </div>
+      <div id="beritaList"><div class="text-center text-body-secondary"><div class="spinner-border spinner-border-sm text-success"></div> Memuat…</div></div>
+      <div class="text-center mt-5">
+        <button id="beritaMore" class="btn btn-outline-green rounded-pill px-4 d-none">Tampilkan lebih banyak <i class="bi bi-chevron-down"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ RAPAT ============================ -->
+  <section id="rapat" class="section section-cream">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="eyebrow">Musyawarah</span>
+        <h2 class="section-title">Hasil Rapat Bulanan</h2>
+        <p class="text-body-secondary mx-auto" style="max-width:560px">Notulen rapat pengurus dan warga sebagai bentuk keterbukaan informasi.</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div id="rapatList" class="timeline"><div class="text-center text-body-secondary"><div class="spinner-border spinner-border-sm text-success"></div> Memuat…</div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <footer class="footer py-4 text-white-50">
-    <div class="container d-flex flex-wrap justify-content-between gap-2">
-      <span>&copy; <span id="tahun"></span> <span data-bind="nama">Perumahan Griya Sidomulyo Asri</span></span>
-      <a href="login.html" class="link-light">Login Pengurus</a>
+  <!-- ============================ GALERI ============================ -->
+  <section id="galeri" class="section">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="eyebrow">Galeri</span>
+        <h2 class="section-title">Suasana &amp; Kegiatan Warga</h2>
+      </div>
+      <div id="galeriList" class="galeri-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============================ KONTAK ============================ -->
+  <section id="kontak" class="section section-cream">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5">
+          <span class="eyebrow reveal">Hubungi Kami</span>
+          <h2 class="section-title reveal">Ada pertanyaan atau keperluan?</h2>
+          <p class="text-body-secondary reveal">Silakan hubungi pengurus melalui kontak berikut atau datang langsung ke sekretariat.</p>
+          <div class="contact-item reveal">
+            <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div><div class="small text-body-secondary">Alamat</div><div class="fw-semibold" data-bind="alamat">-</div></div>
+          </div>
+          <a class="contact-item reveal" id="telLink">
+            <div class="contact-icon"><i class="bi bi-whatsapp"></i></div>
+            <div><div class="small text-body-secondary">Telepon / WhatsApp</div><div class="fw-semibold" data-bind="telepon">-</div></div>
+          </a>
+          <a class="contact-item reveal" id="mailLink">
+            <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div><div class="small text-body-secondary">Email</div><div class="fw-semibold" data-bind="email">-</div></div>
+          </a>
+        </div>
+        <div class="col-lg-7 reveal">
+          <div id="mapsBox" class="map-box">
+            <div class="map-empty"><i class="bi bi-map"></i><span>Peta lokasi belum diatur</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <img id="footLogo" src="assets/img/logo.svg" alt="Logo" width="44" height="44">
+            <span class="fs-5 fw-bold text-white" data-bind="nama">Perumahan Griya Sidomulyo Asri</span>
+          </div>
+          <p class="mb-0" data-bind="tagline">Hunian nyaman, asri, dan guyub rukun.</p>
+        </div>
+        <div class="col-6 col-lg-3 offset-lg-1">
+          <h6 class="text-white fw-bold mb-3">Jelajahi</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#pengurus">Pengurus</a></li>
+            <li><a href="#keuangan">Keuangan</a></li>
+            <li><a href="#berita">Berita</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6 class="text-white fw-bold mb-3">Informasi</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#rapat">Hasil Rapat</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+            <li><a href="login.html">Login Pengurus</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-light opacity-10 my-4">
+      <div class="small">&copy; <span id="tahun"></span> <span data-bind="nama">Perumahan Griya Sidomulyo Asri</span>. Dikelola oleh pengurus warga.</div>
     </div>
   </footer>
 
+  <a href="#beranda" id="toTop" class="to-top" aria-label="Kembali ke atas"><i class="bi bi-arrow-up"></i></a>
+
   <!-- Modal berita -->
   <div class="modal fade" id="beritaModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-scrollable">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="beritaModalTitle"></h5>
+    <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 overflow-hidden">
+        <div id="beritaModalImg"></div>
+        <div class="modal-header border-0 pb-0">
+          <div>
+            <div class="small text-success fw-semibold" id="beritaModalDate"></div>
+            <h4 class="modal-title fw-bold" id="beritaModalTitle"></h4>
+          </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
         </div>
-        <div class="modal-body" id="beritaModalBody"></div>
+        <div class="modal-body article" id="beritaModalBody"></div>
       </div>
     </div>
   </div>
@@ -195,7 +309,8 @@
   <div class="modal fade" id="galeriModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-centered">
       <div class="modal-content bg-transparent border-0">
-        <img id="galeriModalImg" class="img-fluid rounded" alt="">
+        <button type="button" class="btn-close btn-close-white ms-auto mb-2" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        <img id="galeriModalImg" class="img-fluid rounded-4 mx-auto" alt="">
       </div>
     </div>
   </div>
