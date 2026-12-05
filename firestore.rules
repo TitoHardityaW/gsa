@@ -1,0 +1,87 @@
+rules_version = '2';
+
+// =====================================================================
+//  Firestore Security Rules — Perumahan Griya Sidomulyo Asri (GSA)
+//  Salin seluruh isi file ini ke Firebase Console > Firestore > Rules,
+//  lalu klik Publish.
+// =====================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Helper ----------
+    function signedIn() {
+      return request.auth != null;
+    }
+    function profilPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+    function aktif() {
+      return signedIn() && exists(profilPath()) && get(profilPath()).data.aktif == true;
+    }
+    function hasRole(r) {
+      return aktif() && get(profilPath()).data.role == r;
+    }
+    function isAdmin() {
+      return hasRole('admin');
+    }
+    function jenisValid(j) {
+      return j in ['kas', 'jimpitan', 'arisan'];
+    }
+    function bolehKeuangan(j) {
+      return jenisValid(j) && (isAdmin() || hasRole(j));
+    }
+    function transaksiValid(d) {
+      return jenisValid(d.jenis)
+        && d.tipe in ['masuk', 'keluar']
+        && d.nominal is int && d.nominal > 0
+        && d.tanggal is string && d.tanggal.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.keterangan is string && d.keterangan.size() <= 200;
+    }
+
+    // ---------- Konten landing page (publik baca, admin tulis) ----------
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /organisasi/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /berita/{id} {
+      allow read: if resource.data.publish == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // ---------- Notulen rapat (sekretaris & admin) ----------
+    match /rapat/{id} {
+      allow read: if resource.data.publish == true || isAdmin() || hasRole('sekretaris');
+      allow write: if isAdmin() || hasRole('sekretaris');
+    }
+
+    // ---------- Keuangan ----------
+    // Ringkasan saldo bersifat publik (ditampilkan di landing page).
+    match /ringkasan/{jenis} {
+      allow read: if true;
+      allow write: if bolehKeuangan(jenis);
+    }
+
+    // Rincian transaksi hanya untuk pencatat terkait & admin.
+    match /transaksi/{id} {
+      allow read: if bolehKeuangan(resource.data.jenis);
+      allow create: if bolehKeuangan(request.resource.data.jenis)
+        && transaksiValid(request.resource.data);
+      allow update: if bolehKeuangan(resource.data.jenis)
+        && request.resource.data.jenis == resource.data.jenis
+        && transaksiValid(request.resource.data);
+      allow delete: if bolehKeuangan(resource.data.jenis);
+    }
+
+    // ---------- Profil user / role ----------
+    match /users/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow write: if isAdmin();
+    }
+  }
+}

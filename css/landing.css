@@ -1,0 +1,68 @@
+:root {
+  --gsa-green: #1f7a4d;
+  --gsa-green-dark: #145335;
+}
+
+html { scroll-padding-top: 72px; }
+
+body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+
+#mainNav {
+  background: rgba(20, 83, 53, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  background: var(--gsa-green-dark) center / cover no-repeat;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .35), rgba(20, 83, 53, .75));
+}
+.hero-lead { max-width: 640px; }
+.letter-wide { letter-spacing: .2em; }
+
+.section-title {
+  font-weight: 700;
+  color: var(--gsa-green-dark);
+  margin-bottom: .75rem;
+}
+
+.btn-outline-success { --bs-btn-color: var(--gsa-green); --bs-btn-border-color: var(--gsa-green); --bs-btn-hover-bg: var(--gsa-green); --bs-btn-hover-border-color: var(--gsa-green); }
+
+.pengurus-card img {
+  width: 128px;
+  height: 128px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .12);
+  background: #e9ecef;
+}
+
+.saldo-card { border-left: 5px solid var(--bs-success); }
+.saldo-card .saldo { font-size: 1.6rem; font-weight: 700; }
+
+.chart-box { position: relative; height: 320px; }
+
+.berita-card img { height: 190px; object-fit: cover; background: #e9ecef; }
+.berita-card { transition: transform .15s ease; cursor: pointer; }
+.berita-card:hover { transform: translateY(-4px); }
+
+.galeri-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: .5rem;
+  cursor: zoom-in;
+  background: #e9ecef;
+}
+
+.notulen { white-space: pre-line; }
+
+.footer { background: var(--gsa-green-dark); }
